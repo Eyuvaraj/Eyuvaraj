@@ -39,8 +39,8 @@ and marketing domains.
   similarity search retrieval, and grounded response generation. Served the
   system through a FastAPI backend with conversation persistence via
   Supabase, enabling document-aware question answering for an existing
-  client platform with 100,000+ total users. This full-time work followed
-  earlier internship health-document and policy-advisor systems.
+  client platform with 100,000+ total users. This full-time health-agent work built on
+  the internship's USMLE medical-reasoning research, which served as its benchmark.
 - **Designed AI Microservices Following MACH Architecture Principles** —
   Designed and deployed modular AI microservices using Python, FastAPI,
   Docker, and Azure cloud infrastructure. Followed MACH architecture
@@ -84,7 +84,8 @@ and marketing domains.
 ### 3. NLP, SMS Intelligence, and Predictive Machine Learning
 - **Built a Multi-Layer SMS Intelligence Pipeline** — Developed a production
   SMS intelligence system that converts unstructured SMS messages into
-  structured financial insights. Designed a multi-tier pipeline during the internship using LLaMA
+  structured financial insights. Started the multi-tier pipeline near the end of the internship and continued it
+  for a few months in the full-time role, using LLaMA
   3.0, BERT, SetFit, and GPT-4 models to perform binary classification,
   hierarchical category classification, and entity extraction. Processed
   more than 100,000 SMS messages across experimentation and production use.
@@ -237,8 +238,8 @@ function-calling evaluation.
 - Designed agentic Chain-of-Thought/ReAct workflows with specialized sub-agents to cut hallucinations in advisory use cases.
 - Built a medical reasoning Q&A system on 7,000 USMLE questions, storing CoT traces in Pinecone/SQLite for retrieval-augmented inference.
 - Engineered a fully offline Android RAG pipeline with LLaMA 3.1 (ONNX Runtime, ObjectBox HNSW, Llama.cpp), reaching 19.6 tok/sec on a 6GB-RAM device during the full-time role.
-- Benchmarked LLaMA 3.1, Phi-3, GPT-4, and GPT-3.5 across T4/A100 GPUs, comparing 4-bit vs. 6-bit quantization for model selection during the full-time role.
-- During the internship, engineered a multi-tier SMS intelligence pipeline (LLaMA 3.0, BERT, SetFit, GPT-4), processing more than 100,000 SMS messages across experimentation and production use.
+- Benchmarked LLaMA 3.1, Phi-3, GPT-4, and GPT-3.5 across T4/A100 GPUs, comparing 4-bit vs. 6-bit quantization for model selection during the full-time role. During the internship, LLaMA 3 was tested only for output quality on the USMLE benchmark.
+- Starting near the end of the internship and continuing into the full-time role, engineered a multi-tier SMS intelligence pipeline (LLaMA 3.0, BERT, SetFit, GPT-4), processing more than 100,000 SMS messages across experimentation and production use.
 - Fine-tuned BERT/SetFit on noisy real-world SMS text, building training and evaluation pipelines to improve robustness.
 - Shipped a real-time Unity avatar system with Azure TTS and Oculus Lip Sync, patching a third-party SDK for runtime lip-sync.
 - Built a dual-avatar dialogue engine with synchronized audio, lip sync, and dynamic camera control between speakers.

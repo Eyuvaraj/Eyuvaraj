@@ -75,7 +75,7 @@ As a Founding AI Engineer in a small founding team, I work closely with the othe
 
 - **Languages & Frameworks:** Python, Node.js, React Native, Expo, Streamlit, Pydantic, FastAPI
 - **AI & LLMs:** Gemini, Groq, LLaMA-3, vision classifiers, Pydantic schema validation
-- **Databases & Cloud:** PostgreSQL, Supabase, Google Cloud Run, Google Cloud Storage, Firebase, Docker
+- **Databases & Cloud:** MongoDB (Beanie ODM); PostgreSQL/Supabase in the initial prototype before the move to MongoDB; Google Cloud Run, Google Cloud Storage, Firebase, Docker
 - **DevOps & Infrastructure:** GitHub Actions, GCP Workload Identity Federation, Sentry
 
 #### Key Highlights
@@ -137,7 +137,7 @@ As a full-time AI Engineer, my primary operational focus was the client's AI/ML 
 
 #### 2. Enterprise NLP, SMS Intelligence & Transaction Analytics
 
-Most of the SMS work detailed below took place during my January–June 2024 internship. I continued some related work after moving into the full-time role, but this record does not separate those later tasks precisely.
+The SMS work detailed below started near the end of my January–June 2024 internship, from about its fifth month. I continued it, including SetFit, BERT, classification, and model training, for a few months after moving into the full-time role.
 
 ##### Four-Tier SMS Processing Hierarchy
 
@@ -153,7 +153,7 @@ I designed and built an end-to-end SMS intelligence pipeline for an AI-powered d
 - **BERT:** I researched encoder-only transformer architectures and fine-tuned custom BERT models for multiclass classification over noisy financial data containing abbreviations and informal syntax.
 - **SetFit:** I prepared the labeled training data for SetFit from scratch, including labels for multiple levels of multiclass SMS classification. I fine-tuned SetFit sentence-transformer models for SMS classification, rating prediction, and Category 1 prediction, and deployed the resulting endpoints to Hugging Face Spaces for real-time inference.
 - **LLaMA 3.1 70B & Clustering:** I used LLaMA 3.1 70B for zero-shot discovery of new categories in financial logs and ran K-Means clustering over sentence embeddings to identify unlabeled transaction patterns.
-- **Benchmarking Matrix:** I measured classification accuracy, throughput, and latency across Phi-3, LLaMA 3-8B, LLaMA 3-70B in 4-bit and 6-bit quantization, GPT-4, and GPT-3.5 on two NVIDIA T4 GPUs with 16 GB VRAM each and one NVIDIA A100 GPU with 80 GB VRAM.
+- **Benchmarking Matrix:** During the full-time role, I measured classification accuracy, throughput, and latency across Phi-3, LLaMA 3-8B, LLaMA 3-70B in 4-bit and 6-bit quantization, GPT-4, and GPT-3.5 on two NVIDIA T4 GPUs with 16 GB VRAM each and one NVIDIA A100 GPU with 80 GB VRAM.
 
 ##### Entity Extraction & Decision Board
 
@@ -362,6 +362,34 @@ I surveyed open-source text-to-video models on Hugging Face for possible enterpr
 - **Automated Knowledge Generation:** I built modular LLM pipelines that turn structured questionnaires into outputs such as brand guidelines, identity documents, and marketing-campaign drafts. I designed orchestration flows that transform raw answers into reusable knowledge artifacts and repeatable content-generation pipelines.
 - **Multimodal Brand Intelligence:** I designed predictive ML pipelines for social-media text, image, and video data. I used NLP, computer vision, and clustering to derive sentiment trends, brand-perception signals, campaign indicators, and other insights for marketing and product teams.
 
+#### 11. Health Agent, Medical-Document Q&A & Insurance-Policy RAG
+
+I built this health-agent work during my full-time role, after the internship's USMLE medical-reasoning research. That earlier research served as the benchmark for how effectively the health agent handled medical reasoning. The medical-report Q&A, document summarization, and insurance-policy work below all belong to the full-time role.
+
+##### Health Assistant & Document-Analysis Microservice
+
+- **Stack:** Python, OpenAI Chat API with GPT-3.5 and GPT-4, OpenAI Assistant API, FastAPI, Streamlit, Docker, Google Cloud Storage, GCP/Cloud Run
+
+- **Conversational Health Advisor:** I developed the platform's core Health Advisor chatbot with OpenAI chat models for real-time health questions.
+- **Document Upload & Analysis:** I integrated the OpenAI Assistant API's file-handling capabilities into the backend so users could upload medical reports and other health documents for analysis, summarization, and direct question answering.
+- **Cloud Storage & Persistence:** I used Google Cloud Storage buckets to persist chat-session history, uploaded files, and generated artifacts securely.
+- **Microservice APIs:** I designed and built FastAPI REST microservices with structured request and response schemas for conversation and file-processing endpoints.
+- **Prototype Interface:** I built a Streamlit frontend for internal testing, prompt evaluation, and demonstrations to client stakeholders.
+- **Containerization & Deployment:** I learned and applied Docker, wrote optimized Dockerfiles for the FastAPI and Streamlit services, built their images, and deployed the production application to Google Cloud Run.
+- **Prompt & Flow Refinement:** I updated system prompts so the assistant could redirect users to the client mobile application and support doctor-appointment booking flows.
+
+##### Policy Advisor & Health-Insurance RAG System
+
+- **Stack:** Python, OpenAI Chat API, OpenAI `text-embedding-3-small`, Pinecone, Supabase/PostgreSQL, FastAPI, Streamlit, Docker, Azure
+
+- **Insurance Knowledge Base:** I gathered, structured, and preprocessed client health-insurance documents covering policy terms, limits, coverage rules, exclusions, and claim-submission procedures.
+- **Embedding & Indexing:** I split the policy material into chunks, converted them into 1,536-dimensional vectors with `text-embedding-3-small`, and indexed them in Pinecone.
+- **Semantic Retrieval:** I built the retrieval pipeline that embeds a user's query, searches Pinecone with cosine similarity, returns the highest-matching policy chunks, and assembles grounded context for LLM response generation.
+- **Personal Policy Analysis:** I integrated OpenAI Assistant API uploads so users could submit their own insurance documents for clause extraction, coverage comparison, and direct questions.
+- **Full-Stack Service:** I built a FastAPI backend and Streamlit interface for policy discovery and document comparison.
+- **Conversation Persistence:** I designed Supabase/PostgreSQL schemas to preserve multi-turn conversation history and vector-retrieval metadata across sessions.
+- **Azure Deployment:** I packaged the backend, frontend, and database configuration in Docker and deployed the end-to-end RAG system to Azure.
+
 #### Full-Time Technology Matrix
 
 - **Programming Languages:** Python 3.x, C#/.NET and Unity, Java, Kotlin, C++ for Llama.cpp/JNI, SQL, JavaScript ES6+ and Three.js
@@ -388,6 +416,7 @@ I surveyed open-source text-to-video models on Hugging Face for possible enterpr
 - Evaluated the Minions edge-and-cloud architecture, measuring a 5.7× cloud-cost reduction with 97.9% of remote-model accuracy while documenting why the tested setup was impractical on mobile.
 - Engineered a runtime Android avatar pipeline with photo-to-avatar generation, Azure TTS visemes, Oculus lip synchronization, offline caching, dynamic camera control, and reusable Java, Kotlin, and Flutter wrappers.
 - Led the migration of eight production LoadDashboard REST endpoints from Node.js to ASP.NET with C#, preserving schemas, database performance, compatibility, and service uptime.
+- Built the health agent's medical-report Q&A, document summarization, and health-insurance RAG services with OpenAI models, Pinecone, Supabase/PostgreSQL, FastAPI, and Streamlit, deployed on Cloud Run and Azure.
 - Prepared Python technical assessments and mentored incoming AI interns through onboarding, code reviews, and weekly sessions on Python, FastAPI, Docker, and machine-learning fundamentals.
 
 ---
@@ -400,71 +429,41 @@ I surveyed open-source text-to-video models on Hugging Face for possible enterpr
 
 #### Internship Overview
 
-During my six-month AI Engineering internship, I designed, built, benchmarked, and deployed generative-AI pipelines, retrieval-augmented generation systems, multi-agent microservices, and NLP classification models for the organization's primary health-and-fintech client. Most of my internship centered on this engagement, whose platform served more than 100,000 users across 22 Indian states during the period. My major systems included a medical-reasoning engine over 7,000 USMLE questions, a health-insurance policy-advisor RAG system deployed to Azure, fine-tuned Phi-3 and SetFit models, and quantized-model benchmarks on T4 and A100 GPUs.
+During my six-month AI Engineering internship, I researched and benchmarked LLM medical reasoning, built retrieval-backed evaluation, and fine-tuned and deployed NLP classification models for the organization's primary health-and-fintech client. Most of my internship centered on this engagement, whose platform served more than 100,000 users across 22 Indian states during the period. My major work was USMLE/MedQA medical-reasoning research with chain-of-thought prompting over 7,000 questions, which later served as the benchmark for the full-time health agent. Near the end of the internship, from about the fifth month, I started the SMS classification work: fine-tuned Phi-3 and SetFit models. I continued that SMS work for a few months after moving into the full-time role.
 
-#### 1. Health Assistant & Document-Analysis Microservice
-
-- **Period:** February 2024 – June 2024
-- **Stack:** Python, OpenAI Chat API with GPT-3.5 and GPT-4, OpenAI Assistant API, FastAPI, Streamlit, Docker, Google Cloud Storage, GCP/Cloud Run
-
-- **Conversational Health Advisor:** I developed the platform's core Health Advisor chatbot with OpenAI chat models for real-time health questions.
-- **Document Upload & Analysis:** I integrated the OpenAI Assistant API's file-handling capabilities into the backend so users could upload medical reports and other health documents for analysis, summarization, and direct question answering.
-- **Cloud Storage & Persistence:** I used Google Cloud Storage buckets to persist chat-session history, uploaded files, and generated artifacts securely.
-- **Microservice APIs:** I designed and built FastAPI REST microservices with structured request and response schemas for conversation and file-processing endpoints.
-- **Prototype Interface:** I built a Streamlit frontend for internal testing, prompt evaluation, and demonstrations to client stakeholders.
-- **Containerization & Deployment:** I learned and applied Docker, wrote optimized Dockerfiles for the FastAPI and Streamlit services, built their images, and deployed the production application to Google Cloud Run.
-- **Prompt & Flow Refinement:** In June, I updated system prompts so the assistant could redirect users to the client mobile application and support doctor-appointment booking flows.
-
-#### 2. Policy Advisor & Health-Insurance RAG System
-
-- **Period:** April 2024 – May 2024
-- **Stack:** Python, OpenAI Chat API, OpenAI `text-embedding-3-small`, Pinecone, Supabase/PostgreSQL, FastAPI, Streamlit, Docker, Azure
-
-- **Insurance Knowledge Base:** I gathered, structured, and preprocessed client health-insurance documents covering policy terms, limits, coverage rules, exclusions, and claim-submission procedures.
-- **Embedding & Indexing:** I split the policy material into chunks, converted them into 1,536-dimensional vectors with `text-embedding-3-small`, and indexed them in Pinecone.
-- **Semantic Retrieval:** I built the retrieval pipeline that embeds a user's query, searches Pinecone with cosine similarity, returns the highest-matching policy chunks, and assembles grounded context for LLM response generation.
-- **Personal Policy Analysis:** I integrated OpenAI Assistant API uploads so users could submit their own insurance documents for clause extraction, coverage comparison, and direct questions.
-- **Full-Stack Service:** I built a FastAPI backend and Streamlit interface for policy discovery and document comparison.
-- **Conversation Persistence:** I designed Supabase/PostgreSQL schemas to preserve multi-turn conversation history and vector-retrieval metadata across sessions.
-- **Azure Deployment:** I packaged the backend, frontend, and database configuration in Docker and deployed the end-to-end RAG system to Azure.
-
-#### 3. USMLE Medical Reasoning & Prompt Evaluation
+#### 1. USMLE Medical Reasoning & Prompt Evaluation
 
 - **Period:** March 2024 – April 2024
-- **Stack:** Python, OpenAI API, Chain-of-Thought prompting, Pinecone, SQLite3, RAG
+- **Stack:** Python, OpenAI API, LLaMA 3, Chain-of-Thought prompting, Pinecone, SQLite3, RAG
 
 - **7,000-Question Reasoning Engine:** I built a clinical-reasoning system over 7,000 United States Medical Licensing Examination questions to evaluate and benchmark LLM diagnostic reasoning.
 - **Chain-of-Thought Prompting:** I designed system prompts that required detailed step-by-step reasoning, differential-diagnosis logic, and medical justification before the final answer selection.
 - **Hybrid Storage:** I indexed vector embeddings of questions and their explanation text in Pinecone while storing relational metadata, answer choices, answer keys, and complete reasoning traces in SQLite. Pinecone held the searchable explanation embeddings; SQLite held the underlying metadata and traces.
 - **Prompting Benchmarks:** I evaluated zero-shot, few-shot, and five-shot configurations on clinical-question datasets, including the August dataset.
 - **Dynamic Five-Shot Retrieval:** I searched Pinecone for the five most semantically relevant example questions for each new query and used those retrieved exemplars to guide reasoning.
+- **LLaMA 3 Output-Quality Testing:** As part of this benchmarking work, I tested LLaMA 3's output quality, effectiveness, and competitiveness on the medical-reasoning questions against the OpenAI models.
 - **Option-Shuffle Robustness:** I ran Dynamic Five-Shot plus five-way answer-option-shuffle experiments on the August and USMLE-Test datasets. I permuted A, B, C, and D ordering five times per question to measure position bias and test whether the model's answer reflected medical reasoning rather than option placement.
 
-#### 4. SMS Classification, Fine-Tuning & Quantization
+#### 2. SMS Classification & Fine-Tuning
 
-- **Period:** June 2024
-- **Stack:** Python, LLaMA 3 8B and 70B, Phi-3 Mini and Medium, SetFit, BERT, Unsloth/QLoRA, GPT-4, GPT-3.5, FastAPI, Hugging Face Spaces, NVIDIA T4 and A100 GPUs
+- **Period:** From about May 2024, near the end of the internship, continuing for a few months into the full-time role
+- **Stack:** Python, LLaMA 3 8B and 70B, Phi-3 Mini and Medium, SetFit, BERT, Unsloth/QLoRA, GPT-4, GPT-3.5, FastAPI, Hugging Face Spaces
 
-- **GPU Benchmarking:** I benchmarked LLaMA 3-8B, LLaMA 3-70B with 4-bit quantization, and LLaMA 3-70B with 6-bit quantization. I measured latency and token-generation speed on two 16 GB NVIDIA T4 GPUs and one 80 GB NVIDIA A100 GPU, and compared multiclass SMS-classification accuracy across Phi-3, LLaMA 3-70B, GPT-4, and GPT-3.5.
 - **Phi-3 Fine-Tuning:** I curated 200 real transaction and promotional SMS messages, labeled them with GPT-4, and split them into 160 training and 40 test examples. I fine-tuned Phi-3 Mini and Medium with Unsloth's memory-efficient QLoRA approach and measured accuracy by entity type, transaction-versus-offer classification, and detailed subcategory.
 - **SetFit Training Data, Fine-Tuning & Deployment:** I prepared the SetFit training dataset from scratch for multiple levels of multiclass SMS classification, fine-tuned the model, created text-normalization and noise-reduction preprocessing, integrated it into a real-time FastAPI inference endpoint, and deployed it to Hugging Face Spaces. This classification work was part of the larger SMS pipeline that also extracted financial entities.
 
 #### Internship Technology Stack
 
 - **Programming:** Python 3.x, SQL
-- **AI/ML & LLMs:** OpenAI Chat, Embeddings, and Assistant APIs; LLaMA 3 8B and 70B; Phi-3 Mini and Medium; SetFit; BERT; Unsloth/QLoRA; Chain-of-Thought prompting; RAG
-- **Databases & Vector Search:** Pinecone, Supabase/PostgreSQL, SQLite3
+- **AI/ML & LLMs:** OpenAI Chat and Embeddings APIs; LLaMA 3 8B and 70B; Phi-3 Mini and Medium; SetFit; BERT; Unsloth/QLoRA; Chain-of-Thought prompting; RAG
+- **Databases & Vector Search:** Pinecone, SQLite3
 - **Backend & APIs:** FastAPI, REST APIs, Pydantic
-- **Frontend:** Streamlit
-- **Cloud & Deployment:** Docker, Google Cloud Platform, Cloud Run, Google Cloud Storage, Azure, Hugging Face Spaces
-- **Hardware:** NVIDIA T4 16 GB and NVIDIA A100 80 GB GPUs
+- **Cloud & Deployment:** Hugging Face Spaces
 
 #### Key Highlights
 
-- Built a conversational Health Advisor and medical-document analysis APIs with OpenAI models, FastAPI, Streamlit, Docker, Google Cloud Storage, and Cloud Run.
-- Developed and deployed a health-insurance RAG system on Azure using OpenAI embeddings, Pinecone retrieval, Supabase conversation persistence, FastAPI, and Streamlit.
 - Built a medical-reasoning evaluation system over 7,000 USMLE questions using dynamic five-shot retrieval, Pinecone explanation embeddings, SQLite metadata, and five-way answer-option shuffling.
 - Designed a four-tier SMS intelligence pipeline across datasets ranging from more than 15,000 to more than 100,000 messages, spanning classification, quality filtering, category discovery, and financial-entity extraction.
-- Benchmarked LLaMA 3, Phi-3, GPT-4, and GPT-3.5 classification performance and quantization tradeoffs across dual NVIDIA T4 and 80 GB A100 GPU environments.
+- Tested LLaMA 3 output quality and competitiveness against OpenAI models as part of the USMLE medical-reasoning benchmark.
 - Fine-tuned Phi-3 Mini and Medium with Unsloth QLoRA on a curated 200-message SMS dataset, measuring performance across classification, entity, and subcategory tasks.
 - Fine-tuned and deployed a SetFit SMS classifier as a real-time FastAPI endpoint on Hugging Face Spaces with text-normalization and noise-reduction preprocessing.
